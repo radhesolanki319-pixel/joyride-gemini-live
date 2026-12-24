@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">Joyride Live</string>
+    <string name="controls_name">Joyride Live Controls</string>
+    <string name="access">Joyride Live session ke dauraan screen padhta hai, tap, swipe aur type tumhare kehne par karta hai. Band karne ke liye app me Stop dabao.</string>
+</resources>
