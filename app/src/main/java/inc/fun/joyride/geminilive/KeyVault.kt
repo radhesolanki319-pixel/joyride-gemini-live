@@ -55,19 +55,21 @@ object KeyVault {
         false
     }
 
-    fun loadKey(ctx: Context): String? = try {
-        val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-        val iv = p.getString(K_IV, null) ?: return null
-        val ct = p.getString(K_CT, null) ?: return null
-        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(
-            Cipher.DECRYPT_MODE, secretKey(),
-            GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP))
-        )
-        String(cipher.doFinal(Base64.decode(ct, Base64.NO_WRAP)), Charsets.UTF_8)
-            .takeIf { it.isNotBlank() }
-    } catch (t: Throwable) {
-        null
+    fun loadKey(ctx: Context): String? {
+        return try {
+            val p = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val iv = p.getString(K_IV, null) ?: return null
+            val ct = p.getString(K_CT, null) ?: return null
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(
+                Cipher.DECRYPT_MODE, secretKey(),
+                GCMParameterSpec(128, Base64.decode(iv, Base64.NO_WRAP))
+            )
+            String(cipher.doFinal(Base64.decode(ct, Base64.NO_WRAP)), Charsets.UTF_8)
+                .takeIf { it.isNotBlank() }
+        } catch (t: Throwable) {
+            null
+        }
     }
 
     fun hasKey(ctx: Context): Boolean = loadKey(ctx) != null
